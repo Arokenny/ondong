@@ -1,0 +1,466 @@
+/* Import Modern Google Fonts: Poppins (Bold/Headers) and Roboto (Body) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700;900&family=Roboto:wght@300;400;500;700&display=swap');
+
+/* --- Global and Body Styling --- */
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f0f4f8; /* Light modern background */
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Start from top instead of center vertically */
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 0;
+    line-height: 1.6;
+}
+
+.container {
+    background: #ffffff;
+    padding: 40px 50px;
+    border-radius: 18px; /* Softer edges */
+    box-shadow: 0 15px 40px rgba(26, 35, 126, 0.1); /* Subtle deep blue shadow */
+    width: 90%;
+    max-width: 1100px; /* Wider professional look */
+    text-align: center;
+}
+
+h1 {
+    font-family: 'Poppins', sans-serif;
+    color: #1a237e; /* Deep Blue, main brand color */
+    margin-bottom: 5px;
+    font-size: 3.5em;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+/* --- Header & Controls Styling --- */
+hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 20px 0;
+}
+
+.header-controls {
+    margin-bottom: 25px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.mvp-tracker {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #ff6f00; /* Vibrant Orange for attention */
+    margin-top: 10px;
+}
+
+.mvp-tracker strong {
+    color: #1a237e;
+    padding: 0 5px;
+}
+
+.btn-link {
+    color: #00796b;
+    text-decoration: none;
+    font-weight: 600;
+    margin: 0 10px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+.btn-link:hover {
+    background-color: #e0f2f1;
+    text-decoration: none;
+}
+
+
+/* --- Team Name Setup Styling (Admin) --- */
+.name-setup {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px dashed #b3e0e0;
+}
+.name-setup form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+.name-setup input[type="text"] {
+    padding: 12px 18px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    width: 280px;
+    font-size: 1.1em;
+    text-align: center;
+    font-weight: 500;
+    transition: border-color 0.3s;
+}
+.name-setup input[type="text"]:focus {
+    border-color: #00796b;
+    outline: none;
+}
+.vs-input {
+    font-weight: 700;
+    color: #1a237e;
+    font-size: 1.2em;
+}
+.btn-setup {
+    background-color: #ff6f00;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.1s;
+}
+.btn-setup:hover {
+    background-color: #e65100;
+    transform: translateY(-1px);
+}
+
+
+/* --- Scoreboard Display Styling --- */
+.scoreboard {
+    display: flex;
+    justify-content: space-around;
+    align-items: stretch; /* Stretch to equal height */
+    padding: 30px 0;
+}
+
+.team-card {
+    flex: 1;
+    padding: 30px;
+    background: #f8f9fa; /* Slightly off-white card background */
+    border-radius: 12px;
+    margin: 0 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border-top: 5px solid #1a237e; /* Team identification color */
+    transition: all 0.3s ease;
+}
+
+.team-card.team-a { border-color: #1a237e; } /* Deep Blue */
+.team-card.team-b { border-color: #d84315; } /* Dark Orange/Red */
+
+
+.vs-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3em;
+    font-weight: 900;
+    color: #ccc; /* Subtler VS */
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+}
+
+h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.5em;
+    color: #1a237e;
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding-bottom: 5px;
+}
+
+.score-display {
+    font-family: 'Poppins', monospace;
+    font-size: 9em; /* Much bigger score */
+    font-weight: 900;
+    color: #ff6f00;
+    background-color: #fff;
+    margin: 15px 0 30px;
+    padding: 20px 30px;
+    border: 8px solid #f0f4f8; /* Thick light border */
+    border-radius: 15px;
+    display: inline-block;
+    min-width: 150px;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Team Score Controls (+1 / -1 Buttons) --- */
+.team-score-controls {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.btn-score {
+    padding: 15px 35px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.8em;
+    font-weight: 900;
+    transition: all 0.2s ease;
+    width: 120px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.btn-add {
+    background-color: #4CAF50; /* Success Green */
+    color: white;
+}
+
+.btn-add:hover {
+    background-color: #388E3C;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+}
+
+.btn-minus {
+    background-color: #F44336; /* Danger Red */
+    color: white;
+}
+
+.btn-minus:hover {
+    background-color: #D32F2F;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+}
+
+
+/* --- Player List and Individual Scoring --- */
+.player-list {
+    text-align: left;
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    max-height: 280px;
+    overflow-y: auto;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.player-list h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.2em;
+    color: #1a237e;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #e0f4f8;
+    padding-bottom: 8px;
+    font-weight: 700;
+}
+
+.player-list ul {
+    list-style: none;
+    padding: 0;
+}
+
+.player-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dotted #ccc;
+    font-size: 1em;
+    font-weight: 500;
+}
+.player-list li:last-child {
+    border-bottom: none;
+}
+
+.btn-player-add {
+    background-color: #00bcd4; /* Cyan Blue */
+    color: white;
+    padding: 5px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.9em;
+    transition: background-color 0.2s;
+}
+
+.btn-player-add:hover {
+    background-color: #0097a7;
+    transform: scale(1.05);
+}
+
+/* --- Reset Button Styling --- */
+.reset-section {
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 2px solid #f0f4f8;
+}
+
+.btn-reset {
+    background-color: #d32f2f;
+    color: white;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1.3em;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.1s;
+    box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3);
+}
+
+.btn-reset:hover {
+    background-color: #b71c1c;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(211, 47, 47, 0.4);
+}
+
+/* --- Login and Admin Player Styles (Existing but enhanced) --- */
+
+.login-form {
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    width: 350px;
+    margin-top: 50px;
+    text-align: center;
+}
+.login-form h2 {
+    color: #1a237e;
+    font-size: 2em;
+    margin-bottom: 25px;
+    border-bottom: 3px solid #e0f4f8;
+    padding-bottom: 10px;
+}
+.login-form input[type="text"],
+.login-form input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+.login-form button {
+    background-color: #ff6f00;
+    color: white;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: 700;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+}
+.login-form button:hover {
+    background-color: #e65100;
+}
+
+/* Admin Players Page Styles */
+.player-management {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    margin-top: 30px;
+}
+.player-list-card {
+    background: #e3f2fd;
+    padding: 30px;
+    border-radius: 12px;
+    flex: 1;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border-left: 5px solid #1a237e;
+}
+.player-list-card h3 {
+    color: #1a237e;
+    border-bottom: 2px solid #bbdefb;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+}
+.add-player-form {
+    margin-bottom: 20px;
+}
+.add-player-form input[type="text"] {
+    padding: 10px;
+    border: 1px solid #00796b;
+    border-radius: 6px;
+    margin-right: 10px;
+    width: 65%;
+    font-size: 1em;
+}
+.btn-add-player {
+    background-color: #00796b;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.3s;
+}
+.btn-add-player:hover {
+    background-color: #004d40;
+}
+.player-list-card ul {
+    list-style: decimal; /* Use standard list numbering */
+    padding-left: 20px;
+    text-align: left;
+}
+.player-list-card li {
+    background: #fff;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    font-weight: 500;
+    border-left: 5px solid #00bcd4; /* Highlight */
+}
+
+/* --- Flash Messages (Enhanced) --- */
+.flashes {
+    list-style: none;
+    padding: 0;
+    margin: 10px auto 20px;
+    width: 80%;
+}
+.flashes li {
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.flashes .success {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border-left: 8px solid #4CAF50;
+}
+.flashes .error {
+    background: #ffebee;
+    color: #c62828;
+    border-left: 8px solid #F44336;
+}
+.flashes .info {
+    background: #e3f2fd;
+    color: #1565c0;
+    border-left: 8px solid #2196F3;
+}
+
+
+/* --- Responsive Adjustments (Para nindot bisan sa mobile) --- */
+@media (max-width: 900px) {
+    .scoreboard {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .team-card {
+        margin: 0;
+        width: 90%;
+        max-width: 450px;
+    }
+    .vs-text {
+        display: none; /* Hide VS text on small screens */
+    }
+    .player-management {
+        flex-direction: column;
+        gap: 20px;
+    }
+    h1 {
+        font-size: 2.5em;
+    }
+}

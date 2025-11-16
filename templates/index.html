@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Sports Scorer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>LIVE SCOREBOARD 🏆</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="flashes">
+                {% for category, message in messages %}
+                    <li class="{{ category }}">{{ message }}</li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        <div class="header-controls">
+            {% if logged_in %}
+                <p>Naka-login isip **Admin** | <a href="{{ url_for('admin_players') }}" class="btn-link">MANAGE PLAYERS</a> | <a href="{{ url_for('logout') }}" class="btn-link">LOGOUT</a></p>
+            {% else %}
+                <p><a href="{{ url_for('login') }}" class="btn-link">ADMIN LOGIN</a></p>
+            {% endif %}
+
+            <p class="mvp-tracker">Potential MVP: 🏅 <strong>{{ mvp_name }}</strong></p>
+        </div>
+
+        <hr>
+
+        {% if logged_in %}
+        <div class="name-setup">
+            <form method="POST" action="/">
+                <input type="text" name="team_a_name_input" placeholder="{{ game_data.team_a_name }}" value="{{ game_data.team_a_name }}">
+                <span class="vs-input">VS</span>
+                <input type="text" name="team_b_name_input" placeholder="{{ game_data.team_b_name }}" value="{{ game_data.team_b_name }}">
+                <button type="submit" name="action" value="update_names" class="btn-setup">Set Teams (Admin)</button>
+            </form>
+        </div>
+        {% endif %}
+
+        <div class="scoreboard">
+
+            <div class="team-card team-a">
+                <h2>{{ game_data.team_a_name }}</h2>
+                <div class="score-display">{{ game_data.team_a }}</div>
+
+                <div class="team-score-controls">
+                    <form method="POST" action="/" class="inline-form">
+                        <input type="hidden" name="team" value="a">
+                        <button type="submit" name="action" value="minus_one" class="btn-score btn-minus">-1</button>
+                    </form>
+                    <form method="POST" action="/" class="inline-form">
+                        <input type="hidden" name="team" value="a">
+                        <button type="submit" name="action" value="add_one" class="btn-score btn-add">+1</button>
+                    </form>
+                </div>
+
+                <div class="player-list">
+                    <h3>Players:</h3>
+                    {% if game_data.players_a %}
+                        <ul>
+                        {% for player in game_data.players_a %}
+                            <li>
+                                <span>{{ player.name }} ({{ player.score }})</span>
+                                <form method="POST" action="/" class="inline-form">
+                                    <input type="hidden" name="player_id" value="{{ player.id }}">
+                                    <button type="submit" name="action" value="player_add_point" class="btn-player-add">+1</button>
+                                </form>
+                            </li>
+                        {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p>No players added.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="vs-text">VS</div>
+
+            <div class="team-card team-b">
+                <h2>{{ game_data.team_b_name }}</h2>
+                <div class="score-display">{{ game_data.team_b }}</div>
+
+                <div class="team-score-controls">
+                    <form method="POST" action="/" class="inline-form">
+                        <input type="hidden" name="team" value="b">
+                        <button type="submit" name="action" value="minus_one" class="btn-score btn-minus">-1</button>
+                    </form>
+                    <form method="POST" action="/" class="inline-form">
+                        <input type="hidden" name="team" value="b">
+                        <button type="submit" name="action" value="add_one" class="btn-score btn-add">+1</button>
+                    </form>
+                </div>
+
+                <div class="player-list">
+                    <h3>Players:</h3>
+                    {% if game_data.players_b %}
+                        <ul>
+                        {% for player in game_data.players_b %}
+                            <li>
+                                <span>{{ player.name }} ({{ player.score }})</span>
+                                <form method="POST" action="/" class="inline-form">
+                                    <input type="hidden" name="player_id" value="{{ player.id }}">
+                                    <button type="submit" name="action" value="player_add_point" class="btn-player-add">+1</button>
+                                </form>
+                            </li>
+                        {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p>No players added.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+
+        {% if logged_in %}
+        <div class="reset-section">
+            <form method="POST" action="/">
+                <button type="submit" name="action" value="reset" class="btn-reset">RESET ALL SCORES (Admin)</button>
+            </form>
+        </div>
+        {% endif %}
+
+    </div>
+</body>
+</html>
